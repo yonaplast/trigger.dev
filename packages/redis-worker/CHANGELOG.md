@@ -1,5 +1,13 @@
 # @trigger.dev/redis-worker
 
+## 4.5.0-rc.5
+
+### Patch Changes
+
+- `MollifierDrainer` accepts a `drainBatchSize` option (default 1) that controls how many entries are popped per env per tick — in-flight handlers remain capped by the global `concurrency`. `MollifierBuffer` also gains `getDrainingCount()` / `listStaleDraining()`, backed by a new `mollifier:draining` ZSET maintained atomically with pop/ack/fail/requeue (observability-only). ([#3797](https://github.com/triggerdotdev/trigger.dev/pull/3797))
+- Updated dependencies:
+  - `@trigger.dev/core@4.5.0-rc.5`
+
 ## 4.5.0-rc.4
 
 ### Minor Changes
